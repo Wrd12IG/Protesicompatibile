@@ -10,6 +10,11 @@
   function sup(n){ return esc(n) + '<sup>®</sup>'; }
   function norm(t){ return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function lineName(b){ return b.l ? esc(b.l) : 'Gamma completa'; }
+  function slug(n){ return norm(n).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+  var LINEA = '../linea/index.html';
+  var LK = { 'straumann/blx': 'blx', 'straumann/straumann-bone-level': 'bone-level', 'straumann/straumann-protesica': 'tissue-level' };
+  function lkey(h){ return LK[h.replace(/\/$/, '').split('/').slice(-2).join('/')]; }
+  function parentOf(h){ var q = h.split('/').filter(Boolean); return q.length >= 3 ? '/' + q.slice(0, 2).join('/') + '/' : h; }
 
   // raggruppa le linee per casa implantare
   var groups = [];
@@ -33,13 +38,12 @@
 
   // tipologie di componente di una linea: link alla ricerca del sito live limitata alla categoria
   // linee che hanno gia' la nostra pagina "linea" (le altre restano sul sito attuale)
-  var MINE = { 'straumann-bone-level': '../linea/index.html' };
   var TKEY = { 'ti base': 'tibase', 'scan body': 'scanbody' };
   function types(b){
-    var T = b.t || [], slug = b.h.replace(/\/$/, '').split('/').pop(), mine = MINE[slug];
+    var T = b.t || [], slug = b.h.replace(/\/$/, '').split('/').pop(), key = lkey(b.h), mine = key ? LINEA + '?linea=' + key : null;
     function chip(t){
       var inner = esc(t[0]) + '<b>' + t[1] + '</b>';
-      if (mine && t[2]) return '<a class="ty" href="' + mine + '?tipo=' + encodeURIComponent(TKEY[t[2]] || t[2]) + '">' + inner + '</a>';
+      if (mine && t[2]) return '<a class="ty" href="' + mine + '&tipo=' + encodeURIComponent(TKEY[t[2]] || t[2]) + '">' + inner + '</a>';
       return t[2] ? '<a class="ty" href="' + LIVE + '/?s=' + encodeURIComponent(t[2]) + '&post_type=product&product_cat=' + encodeURIComponent(slug) + '">' + inner + '</a>' : '<span class="ty">' + inner + '</span>';
     }
     var top = T.slice(0, 8), rest = T.slice(8);
@@ -56,10 +60,11 @@
       gs.map(function(g){
         var n = g.lines.length, sub = g.lines.map(function(b){ return lineName(b); }).join(' · ');
         return '<article class="mrow" data-id="' + g.id + '">' +
-          '<button type="button" class="mrow-h" aria-expanded="false" aria-controls="' + g.id + '-b">' +
-            '<span class="mrow-t"><b>' + sup(g.n) + '</b><small>' + sub + '</small></span>' +
-            '<span class="mrow-k">' + n + (n === 1 ? ' linea' : ' linee') + '</span>' +
-            '<i class="ph-bold ph-caret-down" aria-hidden="true"></i></button>' +
+          '<div class="mrow-h">' +
+            '<a class="mrow-t" href="' + (g.n === 'Straumann' ? LINEA : LIVE + parentOf(g.lines[0].h)) + '" aria-label="Vedi tutti i componenti ' + esc(g.n) + '"><b>' + sup(g.n) + '<i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></b><small>' + sub + '</small></a>' +
+            '<button type="button" class="mrow-tg" aria-expanded="false" aria-controls="' + g.id + '-b" aria-label="Apri le linee di ' + esc(g.n) + '">' +
+              '<span class="mrow-k">' + n + (n === 1 ? ' linea' : ' linee') + '</span><i class="ph-bold ph-caret-down" aria-hidden="true"></i></button>' +
+          '</div>' +
           '<ul class="mrow-b" id="' + g.id + '-b" hidden>' + g.lines.map(function(b){
             return '<li data-q="' + esc(norm(b.n + ' ' + b.l + ' ' + b.c + ' ' + b.s)) + '">' +
               '<button type="button" class="mline" data-brand="' + b.c + '" aria-expanded="false">' +
@@ -74,7 +79,7 @@
   // ---- apri / chiudi ----
   var allBtn = $('#mk-all'), allTxt = $('span', allBtn), allIco = $('i', allBtn), modeAll = false;
   function setRow(row, open){
-    var h = $('.mrow-h', row), b = $('.mrow-b', row);
+    var h = $('.mrow-tg', row), b = $('.mrow-b', row);
     row.classList.toggle('is-open', open); h.setAttribute('aria-expanded', open ? 'true' : 'false'); b.hidden = !open;
     if (!open) $$('.mline[aria-expanded="true"]', row).forEach(function(l){ setLine(l, false); });
   }
@@ -91,7 +96,7 @@
   list.addEventListener('click', function(e){
     var more = e.target.closest('[data-more]');
     if (more){ var rest = $('.ml-rest', more.parentNode); rest.hidden = false; more.hidden = true; return; }
-    var h = e.target.closest('.mrow-h');
+    var h = e.target.closest('.mrow-tg');
     if (h){
       var row = h.closest('.mrow'), open = !row.classList.contains('is-open');
       // una sola marca aperta alla volta (salvo "Espandi tutte" o ricerca attiva)

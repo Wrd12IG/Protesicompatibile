@@ -9,6 +9,7 @@
   function img(i){ return 'images/' + i + '.webp'; }
 
   var TNAME = {}; L.tipi.forEach(function(t){ TNAME[t.k] = t.n; });
+  var LN = {}; (L.lines || []).forEach(function(x){ LN[x.k] = x; });
   var BUCKETS = [['p1', 'Fino a 20 €', 0, 20], ['p2', 'Da 20 a 40 €', 20, 40], ['p3', 'Da 40 a 80 €', 40, 80], ['p4', 'Oltre 80 €', 80, 1e9], ['p0', 'Prezzo in scheda', -1, 0]];
   function detail(f){ return { href: '../scheda/index.html?p=' + f.p, ext: false }; }
 
@@ -17,6 +18,7 @@
   function bucket(v){ var p = price(v); if (!p) return 'p0'; for (var i = 0; i < 4; i++) if (p >= BUCKETS[i][2] && p < BUCKETS[i][3]) return BUCKETS[i][0]; return 'p4'; }
   function ver(v){ var o = []; if (v.a.rot) o.push(v.a.rot); if (v.a.cap) o.push(v.a.cap); return o; }
   var VF = {   /* faccette a livello di variante: k, etichetta, valori della variante */
+    linea: { l: 'Linea', get: function(v){ return [v.l]; } },
     dia: { l: 'Diametro', get: function(v){ return v.a.dia ? [v.a.dia] : []; } },
     ang: { l: 'Angolazione', get: function(v){ return v.a.ang ? [v.a.ang] : []; } },
     ver: { l: 'Versione', get: ver },
@@ -24,7 +26,7 @@
     prezzo: { l: 'Prezzo', get: function(v){ return [bucket(v)]; } },
     off: { l: 'Offerte', get: function(v){ return v.s ? ['1'] : []; } }
   };
-  var ORDER = ['tipo', 'dia', 'ang', 'ver', 'area', 'prezzo', 'off'];
+  var ORDER = ['linea', 'tipo', 'dia', 'ang', 'ver', 'area', 'prezzo', 'off'];
   function allVals(k){
     var o = []; L.fams.forEach(function(f){ f.v.forEach(function(v){ VF[k].get(v).forEach(function(x){ if (o.indexOf(x) < 0) o.push(x); }); }); });
     if (k === 'dia' || k === 'ang') o.sort(function(a, b){ return a.length - b.length || (a < b ? -1 : 1); });
@@ -32,13 +34,15 @@
     return o;
   }
   var VALS = {}; Object.keys(VF).forEach(function(k){ VALS[k] = allVals(k); });
-  function vlabel(k, x){ if (k === 'prezzo') return BUCKETS.filter(function(b){ return b[0] === x; })[0][1]; if (k === 'off') return 'In offerta'; return x; }
+  VALS.linea = (L.lines || []).map(function(x){ return x.k; });
+  function vlabel(k, x){ if (k === 'linea') return LN[x] ? LN[x].n : x; if (k === 'prezzo') return BUCKETS.filter(function(b){ return b[0] === x; })[0][1]; if (k === 'off') return 'In offerta'; return x; }
 
   /* ---------- logica di una lista ---------- */
   function Listing(root, mode){
     var st = { f: {}, q: '', sort: 'def', shown: mode === 'a' ? 12 : 10, sel: {}, qty: {}, open: false };
     ORDER.forEach(function(k){ st.f[k] = []; });
     var m = location.search.match(/[?&]tipo=(\w+)/); if (m && TNAME[m[1]]) st.f.tipo = [m[1]];
+    var ml = location.search.match(/[?&]linea=([\w,-]+)/); if (ml) st.f.linea = ml[1].split(',').filter(function(x, i, a){ return LN[x] && a.indexOf(x) === i; });
 
     function vOk(v, skip){
       for (var k in VF){ if (k === skip) continue; var sel = st.f[k]; if (!sel.length) continue; var got = VF[k].get(v); if (!got.some(function(x){ return sel.indexOf(x) > -1; })) return false; }
@@ -126,10 +130,11 @@
       ORDER.forEach(function(k){
         var vals = k === 'tipo' ? L.tipi.map(function(t){ return t.k; }) : VALS[k];
         if (!vals || (vals.length < 2 && k !== 'off' && k !== 'tipo')) return;
-        var lab = k === 'tipo' ? 'Tipologia' : VF[k].l, open = (k === 'tipo' || k === 'dia' || st.f[k].length) ? ' open' : '';
+        var lab = k === 'tipo' ? 'Tipologia' : VF[k].l, open = (k === 'linea' || k === 'tipo' || k === 'dia' || st.f[k].length) ? ' open' : '';
         h += '<details class="lf-g"' + open + '><summary>' + lab + '</summary><ul>' + vals.map(function(x){
           var n = count(k, x), on = st.f[k].indexOf(x) > -1, txt = k === 'tipo' ? TNAME[x] : vlabel(k, x);
-          return '<li><label class="lf-o' + (!n && !on ? ' is-off' : '') + '"><input type="checkbox" data-fk="' + k + '" data-fv="' + esc(x) + '"' + (on ? ' checked' : '') + '><span>' + esc(txt) + '</span><em>' + n + '</em></label></li>';
+          var soon = k === 'linea' && LN[x] && !LN[x].ready;
+          return '<li><label class="lf-o' + (!n && !on && !soon ? ' is-off' : '') + '"><input type="checkbox" data-fk="' + k + '" data-fv="' + esc(x) + '"' + (on ? ' checked' : '') + '><span>' + esc(txt) + '</span>' + (soon ? '<em class="lf-soon">in arrivo</em>' : '<em>' + n + '</em>') + '</label></li>';
         }).join('') + '</ul></details>';
       });
       return h;
@@ -144,7 +149,7 @@
 
     /* ---------- struttura ---------- */
     var sortSel = '<label class="lr-sort">Ordina per<select data-sort aria-label="Ordina i prodotti"><option value="def">Predefinito</option><option value="asc">Prezzo crescente</option><option value="desc">Prezzo decrescente</option><option value="name">Nome A–Z</option><option value="off">In offerta prima</option></select></label>';
-    var search = '<div class="lf-q"><i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i><input type="search" data-q placeholder="Cerca in ' + esc(L.line.short) + ': nome o codice" aria-label="Cerca nella linea"></div>';
+    var search = '<div class="lf-q"><i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i><input type="search" data-q placeholder="Cerca in ' + esc(L.brand.short) + ': nome o codice" aria-label="Cerca nella linea"></div>';
     var drawer = document.createElement('div'); drawer.className = 'ln-drawer'; drawer.setAttribute('role', 'dialog'); drawer.setAttribute('aria-label', 'Filtri'); drawer.setAttribute('aria-hidden', 'true');
     drawer.innerHTML = '<div class="ln-dh"><h3>Filtri</h3><button type="button" data-dclose aria-label="Chiudi">✕</button></div><div class="ln-db"><div class="lf js-facets"></div></div><div class="ln-df"><button type="button" class="btn btn-line" data-clear>Azzera</button><button type="button" class="btn btn-orange" data-dclose><span class="js-dcount">Mostra i prodotti</span></button></div>';
     var scrim = document.createElement('div'); scrim.className = 'ln-scrim'; scrim.hidden = true;
@@ -157,7 +162,9 @@
       root.innerHTML = '<div class="lb-top"><div class="lb-tipi js-tipi" role="group" aria-label="Tipologia"></div><div class="lb-tools">' + search + fbtn + sortSel + '</div></div><div class="lr-bar"><span class="lr-count js-count" role="status" aria-live="polite"></span></div><div class="lr-act js-act"></div><div class="js-res"></div>';
     }
 
+    function syncUrl(){ try { var p = []; if (st.f.linea.length) p.push('linea=' + st.f.linea.join(',')); if (st.f.tipo.length === 1) p.push('tipo=' + st.f.tipo[0]); history.replaceState(null, '', location.pathname + (p.length ? '?' + p.join('&') : '') + location.hash); } catch (x) {} }
     function render(focus){
+      syncUrl();
       var r = list(), codes = r.reduce(function(n, f){ return n + vis(f).length; }, 0);
       $$('.js-facets', root).concat($$('.js-facets', drawer)).forEach(function(el){ el.innerHTML = facets(); });
       var tp = $('.js-tipi', root); if (tp) tp.innerHTML = '<button type="button" class="lb-tipo" aria-pressed="' + (!st.f.tipo.length) + '" data-tipo="">Tutte <em>' + r.length + '</em></button>' + L.tipi.map(function(t){ var n = count('tipo', t.k); return '<button type="button" class="lb-tipo" aria-pressed="' + (st.f.tipo.indexOf(t.k) > -1) + '" data-tipo="' + t.k + '"' + (!n && st.f.tipo.indexOf(t.k) < 0 ? ' style="opacity:.45"' : '') + '>' + esc(t.n) + ' <em>' + n + '</em></button>'; }).join('');
@@ -166,7 +173,10 @@
       var nf = nFilters(); $$('.js-fn', root).forEach(function(el){ el.textContent = nf ? '(' + nf + ')' : ''; });
       var dc = $('.js-dcount', drawer); dc.textContent = 'Mostra ' + r.length + (r.length === 1 ? ' prodotto' : ' prodotti');
       var res = $('.js-res', root);
-      if (!r.length){
+      var soonL = st.f.linea.filter(function(x){ return LN[x] && !LN[x].ready; });
+      if (!r.length && soonL.length){
+        res.innerHTML = '<div class="lc-empty" role="status"><i class="ph-bold ph-hourglass-medium" aria-hidden="true"></i><p><b>I componenti ' + soonL.map(function(x){ return esc(LN[x].n); }).join(' e ') + ' arrivano a breve su questa pagina.</b></p><p>Nel frattempo li trovi sul sito attuale:</p><p>' + soonL.map(function(x){ return '<a class="btn btn-line" href="' + LN[x].live + '" rel="noopener">' + esc(LN[x].n) + '<i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></a>'; }).join(' ') + '</p><button type="button" class="btn btn-orange" data-clear>Azzera i filtri</button></div>';
+      } else if (!r.length){
         res.innerHTML = '<div class="lc-empty" role="status"><i class="ph-bold ph-funnel-x" aria-hidden="true"></i><p><b>Nessun prodotto con questi filtri.</b></p><p>Togli un filtro o chiedi a un tecnico: <a href="tel:+390241408593"><b>02 41408593</b></a>.</p><button type="button" class="btn btn-orange" data-clear>Azzera i filtri</button></div>';
       } else {
         var sh = r.slice(0, st.shown);
@@ -237,7 +247,7 @@
   function place(){ var st = $('#top-stack'), hd = $('#site-header'), b = Math.max(st ? st.getBoundingClientRect().bottom : 0, hd ? hd.getBoundingClientRect().bottom : 0); document.documentElement.style.setProperty('--stack-b', Math.max(0, Math.round(b)) + 'px'); }
   window.addEventListener('scroll', place, { passive: true }); window.addEventListener('resize', place); place(); setTimeout(place, 400);
 
-  $('#ln-codes').textContent = L.line.codes; $('#ln-fams').textContent = L.fams.length; $('#ln-tipi').textContent = L.tipi.length;
+  $('#ln-codes').textContent = L.line.codes; $('#ln-fams').textContent = L.fams.length; $('#ln-tipi').textContent = L.tipi.length; $('#ln-lines').textContent = L.lines.length;
   Listing($('#la-root'), 'a');
-  document.title = 'Componenti compatibili ' + L.line.name + ' | Protesica Compatibile';
+  document.title = 'Componenti compatibili ' + L.brand.name + ' | Protesica Compatibile';
 })();

@@ -7,7 +7,7 @@ Anteprima statica (HTML, CSS e JavaScript, senza build) delle pagine dell'e-comm
 | Home | `/` |
 | Chi siamo | `/chi-siamo/` |
 | Marche | `/marche/` |
-| Linea (esempio: Straumann Bone Level) | `/linea/` (con `?tipo=moncone` per filtrare) |
+| Componenti di una marca (esempio: Straumann, con filtro per linea) | `/linea/` (con `?linea=bone-level` e `?tipo=moncone` per partire già filtrata) |
 | Scheda prodotto | `/scheda/` (con `?p=moncone` per scegliere il prodotto) |
 
 Ogni cartella contiene le proprie `css/`, `js/`, `images/` e `fonts/`, quindi ogni pagina funziona anche da sola. I collegamenti tra le pagine sono relativi: il sito si pubblica in qualsiasi cartella (anche su GitHub Pages in sottopercorso).

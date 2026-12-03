@@ -590,3 +590,19 @@ footer ul{ list-style:none; margin:0; padding:0; display:grid; gap:9px; font-siz
 @media (max-width:640px){ .lang-btn b{ display:none; } .lang-btn{ padding:0 6px; } }
 /* nasconde l'interfaccia di Google Traduttore: resta solo il nostro selettore */
 body{ top:0 !important; } .skiptranslate > iframe, .goog-te-banner-frame, #goog-gt-tt, .goog-tooltip{ display:none !important; } .goog-text-highlight{ background:none !important; box-shadow:none !important; }
+
+/* menu: linee della stessa marca racchiuse e apribili */
+.mp-brands > ul > li{ break-inside:avoid; }
+.mb-row{ display:flex; align-items:center; gap:8px; }
+.mb-row > a{ flex:1; min-width:0; font-weight:700 !important; }
+.mb-tg{ flex:none; display:inline-flex; align-items:center; gap:7px; padding:4px 8px 4px 11px; border:0; border-radius:999px; background:var(--bg); font:inherit; font-size:.72rem; font-weight:800; color:var(--ui-cyan); cursor:pointer; }
+.mb-tg::after{ content:''; width:6px; height:6px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) translate(-1px,-1px); transition:transform 240ms var(--ease); }
+.mb-tg[aria-expanded="true"]::after{ transform:rotate(-135deg) translate(-1px,-1px); }
+.mb-tg:focus-visible{ outline:2px solid var(--cyan); outline-offset:2px; }
+@media (hover:hover){ .mb-tg:hover{ background:#fff; box-shadow:inset 0 0 0 1.5px var(--ui-cyan); } }
+.mb-sub[hidden]{ display:none; }
+.mb-all a{ display:flex !important; align-items:center; gap:6px; font-weight:800; color:var(--ui-orange) !important; }
+.mb-all a i{ font-size:.8rem; }
+
+/* freccia dei menu a tendina: stessa posizione e stile ovunque (prima: freccia di sistema attaccata al bordo) */
+.dl-card select{ appearance:none; -webkit-appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%234A4A4A' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; padding-right:38px; text-overflow:ellipsis; }

@@ -37,6 +37,10 @@
     <a class="help" href="tel:+390241408593" aria-label="Assistenza telefonica +39 02 41408593"><i class="ph-fill ph-headset" aria-hidden="true"></i><span><small>Assistenza</small><b>02 41408593</b></span></a>
 
     <div class="actions">
+    <div class="lang" id="lang">
+      <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-list" aria-label="Lingua del sito"><span class="flag" id="lang-flag" aria-hidden="true"></span><b id="lang-code">IT</b><i class="ph-bold ph-caret-down" aria-hidden="true"></i></button>
+      <ul class="lang-list" id="lang-list" role="listbox" aria-label="Scegli la lingua" hidden></ul>
+    </div>
       <a href="#" class="act act-account"><i class="ph-bold ph-user" aria-hidden="true"></i><span><small>Area clienti</small><b>Accedi</b></span></a>
       <button class="act act-cart" id="cart-btn" type="button" aria-label="Apri il carrello"><i class="ph-bold ph-shopping-cart-simple" aria-hidden="true"></i><span class="cart-count" id="cart-count">0</span></button>
       <button class="burger" id="burger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="nav-row"><span></span><span></span></button>
@@ -44,29 +48,7 @@
   </div>
 
   <div class="nav-row" id="nav-row">
-    <nav class="wrap nav" aria-label="Catalogo e sezioni">
-      <div class="mega-wrap">
-        <button class="nav-catalog" id="mega-btn" type="button" aria-expanded="false" aria-controls="mega"><i class="ph-bold ph-list" aria-hidden="true"></i>Catalogo<i class="ph-bold ph-caret-down caret" aria-hidden="true"></i></button>
-        <div class="mega" id="mega" hidden>
-          <div class="mega-col"><h4>Per marca implantare</h4><div id="mega-brands"></div><a class="mega-all" href="#marche">Tutte le marche <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a></div>
-          <div class="mega-col"><h4>Per tipologia</h4><div id="mega-types"></div><a class="mega-all" href="#tipologie">Tutte le tipologie <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a></div>
-          <div class="mega-col"><h4>Soluzioni</h4><div>
-            <a class="m-item" href="#">Impianti Gold Evolution</a>
-            <a class="m-item" href="../../02-chi-siamo/review-04/index.html#protocollo">Protocollo digitale CAD/CAM</a>
-            <a class="m-item" href="#">Librerie CAD gratuite</a>
-            <a class="m-item" href="#">Produzione su misura</a>
-            <a class="m-item" href="../../02-chi-siamo/review-04/index.html">Chi siamo</a>
-          </div></div>
-        </div>
-      </div>
-      <a href="#marche">Marche</a>
-      <a href="#tipologie">Tipologie</a>
-      <a href="#prodotti">Più richiesti</a>
-      <a href="#soluzioni">Soluzioni</a>
-      <a href="../../02-chi-siamo/review-04/index.html">Chi siamo</a>
-      <a href="#assistenza">Assistenza</a>
-      <a class="nav-b2b" href="#"><i class="ph-bold ph-seal-check" aria-hidden="true"></i>Accesso professionisti</a>
-    </nav>
+    <nav class="wrap nav" id="main-nav" aria-label="Catalogo e sezioni"></nav>
   </div>
 </header>
 </div>
@@ -76,13 +58,13 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-blobs" aria-hidden="true">
-      <i style="--s:58cqmin;--c:var(--orange);--o:.3;--d:64s;--dl:-9s;--x1:.55;--y1:.05;--x2:.95;--y2:.5;--x3:.7;--y3:.9;--rd:85s;--rdir:normal;--rdl:-12s"></i>
-      <i style="--s:44cqmin;--c:var(--cyan);--o:.28;--d:72s;--dl:-31s;--x1:.1;--y1:.7;--x2:.45;--y2:.2;--x3:.8;--y3:.65;--rd:110s;--rdir:reverse;--rdl:-47s"></i>
-      <i style="--s:36cqmin;--c:var(--green);--o:.34;--d:58s;--dl:-18s;--x1:.9;--y1:.15;--x2:.4;--y2:.85;--x3:.05;--y3:.35;--rd:95s;--rdir:normal;--rdl:-30s"></i>
-      <i style="--s:15cqmin;--c:var(--cyan);--o:.9;--d:46s;--dl:-5s;--x1:.2;--y1:.15;--x2:.75;--y2:.35;--x3:.5;--y3:.9;--rd:48s;--rdir:reverse;--rdl:-9s"></i>
-      <i style="--s:11cqmin;--c:var(--green);--o:.9;--d:52s;--dl:-27s;--x1:.85;--y1:.8;--x2:.3;--y2:.55;--x3:.65;--y3:.1;--rd:62s;--rdir:normal;--rdl:-33s"></i>
-      <i style="--s:19cqmin;--c:var(--cyan);--o:.75;--d:60s;--dl:-40s;--x1:.35;--y1:.95;--x2:.9;--y2:.3;--x3:.15;--y3:.5;--rd:72s;--rdir:reverse;--rdl:-20s"></i>
-      <i style="--s:8cqmin;--c:var(--green);--o:.9;--d:40s;--dl:-14s;--x1:.6;--y1:.6;--x2:.1;--y2:.1;--x3:.95;--y3:.85;--rd:40s;--rdir:normal;--rdl:-6s"></i>
+      <i class="gl-nut" style="--s:58cqmin;--c:var(--orange);--o:.6;--d:64s;--dl:-9s;--x1:.55;--y1:.05;--x2:.95;--y2:.5;--x3:.7;--y3:.9;--rd:85s;--rdir:normal;--rdl:-12s"></i>
+      <i class="gl-tooth" style="--s:44cqmin;--c:var(--cyan);--o:.6;--d:72s;--dl:-31s;--x1:.1;--y1:.7;--x2:.45;--y2:.2;--x3:.8;--y3:.65;--rd:110s;--rdir:reverse;--rdl:-47s"></i>
+      <i class="gl-implant" style="--s:36cqmin;--c:var(--green);--o:.6;--d:58s;--dl:-18s;--x1:.9;--y1:.15;--x2:.4;--y2:.85;--x3:.05;--y3:.35;--rd:95s;--rdir:normal;--rdl:-30s"></i>
+      <i class="gl-tooth" style="--s:15cqmin;--c:var(--cyan);--o:.95;--d:46s;--dl:-5s;--x1:.2;--y1:.15;--x2:.75;--y2:.35;--x3:.5;--y3:.9;--rd:48s;--rdir:reverse;--rdl:-9s"></i>
+      <i class="gl-implant" style="--s:11cqmin;--c:var(--green);--o:.95;--d:52s;--dl:-27s;--x1:.85;--y1:.8;--x2:.3;--y2:.55;--x3:.65;--y3:.1;--rd:62s;--rdir:normal;--rdl:-33s"></i>
+      <i class="gl-tooth" style="--s:19cqmin;--c:var(--cyan);--o:.9;--d:60s;--dl:-40s;--x1:.35;--y1:.95;--x2:.9;--y2:.3;--x3:.15;--y3:.5;--rd:72s;--rdir:reverse;--rdl:-20s"></i>
+      <i class="gl-nut" style="--s:8cqmin;--c:var(--orange);--o:.95;--d:40s;--dl:-14s;--x1:.6;--y1:.6;--x2:.1;--y2:.1;--x3:.95;--y3:.85;--rd:40s;--rdir:normal;--rdl:-6s"></i>
     </div>
     <div class="wrap hero-in">
       <div class="hero-copy">
@@ -94,7 +76,7 @@
         <form class="finder" id="finder">
           <p class="finder-title"><i class="ph-bold ph-funnel" aria-hidden="true"></i>Trova i componenti per il tuo impianto</p>
           <ol class="finder-steps">
-            <li class="fs"><label for="finder-brand"><span class="fs-n">1</span>Marca e linea</label><select id="finder-brand"><option value="">Scegli la marca</option></select></li>
+            <li class="fs"><label for="finder-brand"><span class="fs-n">1</span>Marca compatibile e linea</label><select id="finder-brand"><option value="">Scegli la marca compatibile</option></select></li>
             <li class="fs is-off" id="fs-conn"><label for="finder-conn"><span class="fs-n">2</span>Connessione</label><select id="finder-conn" disabled><option value="">Prima la marca</option></select></li>
             <li class="fs is-off" id="fs-type"><label for="finder-type"><span class="fs-n">3</span>Componente</label><select id="finder-type" disabled><option value="">Prima la connessione</option></select></li>
           </ol>
@@ -142,6 +124,7 @@
         <div class="bi-list" id="bi-list"></div>
         <p class="bi-empty" id="bi-empty" hidden>Nessuna marca trovata. <a href="#assistenza">Scrivici la tua piattaforma</a>: la verifichiamo per te.</p>
         <button class="btn btn-line bi-more" id="bi-more" type="button" aria-expanded="false"><span id="bi-more-txt">Mostra tutte le marche</span><i class="ph-bold ph-caret-down" aria-hidden="true"></i></button>
+        <a class="btn btn-orange bi-more" style="width:max-content;margin-top:10px" href="marche/index.html">Vai alla pagina Marche<i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a>
       </div>
     </div>
   </section>
@@ -174,7 +157,7 @@
     </div>
   </section>
 
-  <!-- IMPIANTI A MARCHIO TITANIUM E OFFERTE (prezzi di esempio, salvo Silver BLT e Silver PLUS RN presi dal sito attuale) -->
+  <!-- IMPIANTI A MARCHIO TITANIUM E OFFERTE (foto delle scatole dal cliente; prezzi e codici di esempio) -->
   <section class="sec sec-grey" id="offerte">
     <div class="wrap">
       <div class="sec-head sec-head-row">
@@ -200,7 +183,7 @@
         <a href="#" class="teaser"><span class="teaser-img"><img src="images/gold-evolution-impianto.jpg" alt="" width="1200" height="896" loading="lazy" decoding="async" /></span><span class="teaser-body"><h3>Impianti Gold Evolution</h3><p>Titanio Grado 5 ELI con anodizzazione oro, stesso kit chirurgico della linea standard.</p><span class="teaser-go">Scopri la linea<i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span></span></a>
         <a href="#" class="teaser"><span class="teaser-img"><img src="images/hero-team-scansione.jpg" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span><span class="teaser-body"><h3>Librerie CAD gratuite</h3><p>Exocad, 3Shape e DentalWings: file aperti, senza costi di licenza.</p><span class="teaser-go">Scarica le librerie<i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span></span></a>
         <a href="#" class="teaser"><span class="teaser-img"><img src="images/custom-progettazione.jpg" alt="" width="1200" height="896" loading="lazy" decoding="async" /></span><span class="teaser-body"><h3>Produzione su misura</h3><p>Componenti personalizzati su disegno o campione, con studio di fattibilità gratuito.</p><span class="teaser-go">Richiedi uno studio<i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span></span></a>
-        <a href="../../02-chi-siamo/review-04/index.html" class="teaser"><span class="teaser-img"><img src="images/hero-cnc-lavorazione.jpg" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span><span class="teaser-body"><h3>Chi siamo</h3><p>Trent’anni di esperienza, tornitura a Milano e un protocollo digitale in tre fasi.</p><span class="teaser-go">Scopri la nostra storia<i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span></span></a>
+        <a href="chi-siamo/index.html" class="teaser"><span class="teaser-img"><img src="images/hero-cnc-lavorazione.jpg" alt="" width="1376" height="768" loading="lazy" decoding="async" /></span><span class="teaser-body"><h3>Chi siamo</h3><p>Trent’anni di esperienza, tornitura a Milano e un protocollo digitale in tre fasi.</p><span class="teaser-go">Scopri la nostra storia<i class="ph-bold ph-arrow-right" aria-hidden="true"></i></span></span></a>
       </div>
     </div>
   </section>
@@ -243,17 +226,17 @@
     <div class="foot-brand">
       <img src="images/logo-protesica-compatibile.png" alt="Protesica Compatibile" width="150" height="63" loading="lazy" />
       <p>Soluzioni protesiche compatibili per ogni sistema implantare. Parte di Titanium Group.</p>
-      <address>Titanium Component S.r.l.<br>Via Socrate 26, 20128 Milano (MI)<br>P.IVA / C.F. IT 08316270966</address>
+      <address>Titanium Component S.r.l.<br>Via Socrate 26, 20128 Milano (MI)<br>P.IVA / C.F. IT 08316270966<br><small>Visite in sede su appuntamento telefonico.</small></address>
     </div>
-    <div><h4>Acquista</h4><ul><li><a href="#marche">Per marca</a></li><li><a href="#tipologie">Per tipologia</a></li><li><a href="#prodotti">Più richiesti</a></li><li><a href="#">Impianti Gold Evolution</a></li><li><a href="#">Area B2B</a></li></ul></div>
-    <div><h4>Soluzioni CAD/CAM</h4><ul><li><a href="../../02-chi-siamo/review-04/index.html#protocollo">Protocollo digitale</a></li><li><a href="#">Librerie Exocad e 3Shape</a></li><li><a href="#">Produzione su misura</a></li><li><a href="#">Domande frequenti</a></li></ul></div>
-    <div><h4>Assistenza</h4><ul><li><a href="#">Spedizioni e consegne</a></li><li><a href="#">Resi e garanzia</a></li><li><a href="#">Pagamenti</a></li><li><a href="#">Come ordinare</a></li></ul></div>
-    <div><h4>Contatti</h4><ul><li><a href="tel:+390241408593">Tel. +39 02 41408593</a></li><li><a href="mailto:info@titaniumcomponent.com">info@titaniumcomponent.com</a></li><li><a href="#">Titanium Group</a></li></ul></div>
+    <div><h4>Acquista</h4><ul><li><a href="marche/index.html">Per marca</a></li><li><a href="#tipologie">Per tipologia</a></li><li><a href="#prodotti">Più richiesti</a></li><li><a href="#">Impianti Gold Evolution</a></li><li><a href="#">Area B2B</a></li></ul></div>
+    <div><h4>Soluzioni CAD/CAM</h4><ul><li><a href="chi-siamo/index.html#protocollo">Protocollo digitale</a></li><li><a href="#">Librerie Exocad e 3Shape</a></li><li><a href="#">Produzione su misura</a></li><li><a href="#">Domande frequenti</a></li></ul></div>
+    <div><h4>Assistenza</h4><ul><li><a href="#">Spedizioni e consegne</a></li><li><a href="#">Resi e garanzia</a></li><li><a href="#">Pagamenti sicuri</a></li><li><a href="#">Come ordinare</a></li><li><a href="#">Contatti e supporto</a></li></ul></div>
+    <div><h4>Contatti</h4><ul><li><a href="tel:+390241408593">Tel. +39 02 41408593</a></li><li><a href="tel:+390236514698">Tel. +39 02 36514698</a></li><li><a href="mailto:info@titaniumcomponent.com">info@titaniumcomponent.com</a></li><li class="foot-hours">Lun-Ven 8.30-13.00 · 14.00-17.30</li><li><a href="#">L’azienda</a></li><li><a href="#">Titanium Group</a></li></ul></div>
   </div>
   <div class="foot-bar">
     <div class="wrap foot-legal">
       <span>&copy; 2026 Protesica Compatibile, parte di Titanium Group. Tutti i diritti riservati. I marchi citati appartengono ai rispettivi proprietari.</span>
-      <span class="foot-links"><a href="#">Privacy Policy</a><a href="#">Cookie Policy</a><a href="#">Condizioni di vendita</a></span>
+      <span class="foot-links"><a href="#">Privacy Policy</a><a href="#">Cookie e GDPR</a><a href="#">Termini e condizioni di vendita</a></span>
     </div>
   </div>
 </footer>
@@ -270,6 +253,8 @@
   </div>
 </aside>
 
+<div id="gt-el" hidden></div>
+<script src="shared/catalogo.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>
